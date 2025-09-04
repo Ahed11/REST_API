@@ -5,14 +5,13 @@ namespace App\Http\Controllers;
 use App\Http\Requests\TaskRequest;
 use App\Http\Resources\TaskResource;
 use App\Models\Task;
-use Illuminate\Http\Resources\Json\JsonResource;
 
 class TaskController extends Controller
 {
     /**
      * Display a listing of the resource.
      */
-    public function index(): JsonResource
+    public function index()
     {
         return TaskResource::collection(Task::all());
     }
@@ -66,7 +65,7 @@ class TaskController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function delete(string $id): JsonResource
+    public function delete(string $id)
     {
         Task::query()->where('id', '=', $id)->delete();
 
